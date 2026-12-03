@@ -24,9 +24,8 @@ import { getErrorMessage } from '../../services/api';
 import { assetUrl } from '../../utils/formatters';
 import { calculateAge } from '../../utils/petHealth';
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB زي الباك
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; 
 
-// عدّلي المسارات دي حسب الـ router عندك
 const ROUTES = {
   pets: '/my-pets',
   petDetails: (id) => `/my-pets/${id}`,
@@ -35,13 +34,11 @@ const ROUTES = {
   adoption: '/adoption'
 };
 
-// الباك بيرجّع { data: [...] }
 const toList = (res) => (Array.isArray(res) ? res : Array.isArray(res?.data) ? res.data : []);
 
 const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
 
-// الباك بيسمح بالإلغاء بس للحجز pending أو confirmed
 const canCancel = (booking) => ['pending', 'confirmed'].includes(String(booking.Status || '').toLowerCase());
 
 export default function ProfilePage() {
@@ -52,18 +49,16 @@ export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [values, setValues] = useState({ fullName: '', phone: '' });
   const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState(null); // { type: 'success' | 'error', text: '...' }
+  const [message, setMessage] = useState(null); 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // بيانات الحيوانات والحجوزات
   const [pets, setPets] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
   const [loadErrors, setLoadErrors] = useState({ pets: false, bookings: false });
-  const [busyId, setBusyId] = useState(null); // أي حيوان/حجز بيتعمل عليه حذف أو إلغاء
+  const [busyId, setBusyId] = useState(null);
 
-  // ---------- جلب الحيوانات والحجوزات ----------
   useEffect(() => {
     let active = true;
     (async () => {
@@ -87,7 +82,6 @@ export default function ProfilePage() {
     ? new Date(user.CreatedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
     : '—';
 
-  // ---------- وضع التعديل ----------
   const startEditing = () => {
     setValues({ fullName: user.FullName || '', phone: user.Phone || '' });
     setErrors({});
@@ -106,7 +100,6 @@ export default function ProfilePage() {
     setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
-  // نفس شروط الباك: الاسم مطلوب (حد أقصى 100) والموبايل حد أقصى 20
   const validate = () => {
     const next = {};
     const name = values.fullName.trim();
@@ -126,7 +119,7 @@ export default function ProfilePage() {
     setMessage(null);
     try {
       await updateProfile({ fullName: values.fullName.trim(), phone: values.phone.trim() });
-      await refreshUser(); // نجيب البيانات الجديدة من الباك ونحدّث الـ context
+      await refreshUser(); 
       setIsEditing(false);
       setMessage({ type: 'success', text: 'Profile updated successfully.' });
     } catch (error) {
@@ -136,10 +129,9 @@ export default function ProfilePage() {
     }
   };
 
-  // ---------- رفع صورة البروفايل (حقل ProfileImage في الباك) ----------
   const handleAvatarChange = async (event) => {
     const file = event.target.files?.[0];
-    event.target.value = ''; // عشان نقدر نختار نفس الصورة تاني
+    event.target.value = ''; 
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
@@ -154,7 +146,7 @@ export default function ProfilePage() {
     setUploading(true);
     setMessage(null);
     try {
-      await updateProfile({}, file); // {} = مفيش بيانات نصية، الصورة بس
+      await updateProfile({}, file);
       await refreshUser();
       setMessage({ type: 'success', text: 'Profile photo updated.' });
     } catch (error) {
@@ -164,7 +156,6 @@ export default function ProfilePage() {
     }
   };
 
-  // ---------- حذف حيوان: DELETE /pets/:id ----------
   const handleDeletePet = async (pet) => {
     if (!window.confirm(`Delete ${pet.Name}? This can't be undone.`)) return;
     setBusyId(`pet-${pet.PetID}`);
@@ -180,7 +171,6 @@ export default function ProfilePage() {
     }
   };
 
-  // ---------- إلغاء حجز: PATCH /bookings/:id/cancel ----------
   const handleCancelBooking = async (booking) => {
     if (!window.confirm('Cancel this booking?')) return;
     setBusyId(`booking-${booking.BookingID}`);
@@ -489,7 +479,6 @@ function Stat({ icon: Icon, value, label }) {
   );
 }
 
-// حقول الحيوان من الباك: PetID, Name, Species, Breed, Gender, BirthDate, ImageURL
 function PetCard({ pet, busy, onEdit, onDelete }) {
   const image = assetUrl(pet.ImageURL);
   const gender = String(pet.Gender || '').toLowerCase();
@@ -540,7 +529,6 @@ function PetCard({ pet, busy, onEdit, onDelete }) {
   );
 }
 
-// الباك بيستخدم status بحروف صغيرة: pending / confirmed / completed / cancelled
 const STATUS_STYLES = {
   completed: 'bg-success-bg text-success',
   confirmed: 'bg-success-bg text-success',
@@ -548,7 +536,6 @@ const STATUS_STYLES = {
   cancelled: 'bg-danger-bg text-danger'
 };
 
-// حقول الحجز من الباك: BookingID, CheckInDate, CheckOutDate, Status, Accommodation { Title, ImageURL }
 function BookingRow({ booking, busy, onCancel }) {
   const title = booking.Accommodation?.Title ?? 'Booking';
   const image = assetUrl(booking.Accommodation?.ImageURL);
@@ -585,7 +572,6 @@ function BookingRow({ booking, busy, onCancel }) {
   );
 }
 
-// حقل إدخال (وضع التعديل)
 function Field({ label, name, required, optional, error, hint, ...props }) {
   return (
     <div>

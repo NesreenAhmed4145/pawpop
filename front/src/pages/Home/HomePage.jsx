@@ -21,7 +21,6 @@ import kittenImg from "../../assets/img/pngtree-cute-kitten-plays-pink-yarn-ball
 import puppyImg from "../../assets/img/hero-adopt.png";
 import aboutImg from "../../assets/img/cat.jpeg";
 
-// عدّلي الروابط دي حسب الـ routes عندك (shop / nearby / lost-found لسه مش موجودين في App.jsx)
 const SERVICES = [
   { icon: Heart, title: "Adoption & Pet Matching", desc: "Meet dogs and cats waiting for a loving home, matched to fit your life.", to: "/adoption" },
   { icon: PawPrint, title: "My Pets", desc: "Keep profiles, vaccinations, vet visits and medication reminders in one place.", to: "/my-pets" },

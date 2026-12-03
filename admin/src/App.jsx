@@ -21,7 +21,6 @@ export default function App() {
     setPage('dashboard')
   }, [])
 
-  // لو أي طلب رجع 401/403 (توكن منتهي أو مش أدمن) نرجّع لصفحة الدخول
   useEffect(() => {
     setUnauthorizedHandler(logout)
   }, [logout])

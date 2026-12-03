@@ -17,7 +17,6 @@ import Contact from "./pages/Home/Contact";
 
 
 
-// Accommodation & Bookings
 import AccommodationList from "./pages/Accommodation/AccommodationListPage";
 import AccommodationDetails from "./pages/Accommodation/AccommodationDetailsPage";
 import BookingPage from "./pages/Accommodation/BookingPage";

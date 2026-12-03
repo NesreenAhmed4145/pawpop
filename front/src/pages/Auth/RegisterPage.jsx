@@ -3,12 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { getErrorMessage } from '../../services/api';
 import { PASSWORD_MIN_LENGTH } from '../../utils/constants';
-
+import useTheme from "../../hooks/useTheme";
+import icon from  "/paw-logo2.png";
+import iconDark from  "/paw-logo3.png";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
+const { theme } = useTheme();
 
   const [values, setValues] = useState({
     fullName: '',
@@ -66,11 +69,9 @@ export default function RegisterPage() {
         email,
         password: values.password
       });
-      // بعد إنشاء الحساب: صفحة login مع رسالة نجاح والإيميل متعبّي
       navigate('/login', { replace: true, state: { registered: true, email } });
     } catch (error) {
       const message = getErrorMessage(error, 'Could not create the account. Please try again.');
-      // الباك بيرجّع "Email already exists!" لو الإيميل مستخدم
       if (/exists/i.test(message)) {
         setErrors((prev) => ({ ...prev, email: 'This email is already registered' }));
       } else {
@@ -159,7 +160,7 @@ export default function RegisterPage() {
         {/* الصورة والجملة الترحيبية */}
         <aside className="order-1 flex flex-col items-center justify-center gap-3 bg-brand/10 px-6 py-8 text-center md:order-2 md:gap-5 md:p-10">
           <img
-            src="/paw-logo2.png"
+            src={theme === "dark" ? iconDark : icon}
             alt="Paw logo"
             className="h-24 w-24 object-contain sm:h-32 sm:w-32 md:h-52 md:w-52 lg:h-64 lg:w-64"
           />
@@ -175,7 +176,6 @@ export default function RegisterPage() {
   );
 }
 
-// ---- مكونات محلية (كانت في components/ui قبل ما يتشالوا) ----
 
 function Spinner({ size = 20 }) {
   return (
@@ -199,7 +199,7 @@ const buttonVariants = {
 
 function Button({
   children,
-  variant = 'primary', // primary | outline
+  variant = 'primary',  
   type = 'button',
   loading = false,
   fullWidth = false,

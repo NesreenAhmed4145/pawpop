@@ -78,7 +78,7 @@ function Contact() {
 
             <div className="w-full">
               <div className="mb-4">
-                <h2 className="text-2xl flex gap-3 md:text-4xl font-bold text-[#502308] mt-2">
+                <h2 className="text-2xl flex gap-3 md:text-4xl font-bold text-brand-fg mt-2">
                   Let's Talk, Human! <FaPaw />
                 </h2>
                 <p className="text-text-body text-lg mt-3 leading-7">
@@ -133,7 +133,7 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-3 bg-brand text-white text-center py-4 rounded-xl font-semibold text-xl hover:bg-brand-hover hover:shadow-lg hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full flex items-center justify-center gap-3 bg-brand text-brand-contrast text-center py-4 rounded-xl font-semibold text-xl hover:bg-brand-hover hover:shadow-lg hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   {loading ? ("Sending...") : (
                     <> Send Message <FaPaw /> </> )}

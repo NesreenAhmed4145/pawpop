@@ -18,7 +18,6 @@ export default function Modal({ title, onClose, children, wide = false }) {
         aria-modal="true" 
         aria-label={title}
       >
-        {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-edge">
           <h2 className="text-xl font-bold text-cocoa">{title}</h2>
           <button 
@@ -31,7 +30,6 @@ export default function Modal({ title, onClose, children, wide = false }) {
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 overflow-y-auto text-cocoa">
           {children}
         </div>

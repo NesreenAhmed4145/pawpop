@@ -9,13 +9,11 @@ import { getErrorMessage } from "../../services/api";
 import { assetUrl } from "../../utils/formatters";
 import { petId } from "../../utils/petHealth";
 
-// عدّلي المسارات دي حسب الـ router عندك
 const ROUTES = {
   list: "/my-pets",
   profile: (id) => `/my-pets/${id}`,
 };
 
-// صفحة واحدة للإضافة (/my-pets/new) والتعديل (/my-pets/:id/edit)
 export default function AddEditPetPage() {
   const { id } = useParams();
   const isEdit = Boolean(id);
@@ -27,7 +25,6 @@ export default function AddEditPetPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  // التعديل: GET /pets/:id (لازم يكون صاحب الحيوان)
   useEffect(() => {
     if (!isEdit) return;
     let cancelled = false;
@@ -54,7 +51,6 @@ export default function AddEditPetPage() {
     };
   }, [id, isEdit]);
 
-  // الإضافة: POST /pets (multipart) | التعديل: PATCH /pets/:id (multipart)
   const handleSubmit = async (body, imageFile) => {
     setSubmitting(true);
     setSubmitError("");

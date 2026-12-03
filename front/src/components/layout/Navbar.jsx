@@ -2,25 +2,31 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { FaRegUser } from "react-icons/fa";
-import Logo from "../../assets/img/PawpopPetCareLogo.png";
+import LogoLight from "../../assets/img/PawpopPetCareLogo.png";
+import LogoDark from "../../assets/img/Pawpop Pet Care Logo.png";
+
+
 import useAuth from "../../hooks/useAuth";
 import ThemeToggle from "./ThemeToggle";
 import { FaHeart, FaClipboardList, FaSignOutAlt } from "react-icons/fa";
 import { MdPets } from "react-icons/md";
-
+import useTheme from "../../hooks/useTheme";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const { isAuthenticated, loading } = useAuth();
-
+const { theme } = useTheme();
   const navLinkStyle = `relative text-ink hover:text-brand-hover
                         after:content-[''] after:absolute
                         after:left-0 after:-bottom-1
                         after:w-0 after:h-[2px]
                         after:bg-brand-hover hover:after:w-full
                         after:transition-all after:duration-500
-                        after:ease-in-out text-sm md:text-base lg:text-lg font-bold`;
+                        after:ease-in-out text-sm md:text-base lg:text-lg font-bold
+                        dark:hover:text-brand-fg dark:after:bg-brand-fg
+                        `;
+
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -28,7 +34,7 @@ function Navbar() {
     <nav className="bg-page w-full border-b border-ink/20 shadow-sm">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <Link to="/" className="flex items-center space-x-3">
-          <img src={Logo} className="h-15" alt="Logo" />
+          <img src={theme === "dark" ? LogoDark : LogoLight} className="h-15" alt="Logo" />
         </Link>
 
         <div

@@ -3,8 +3,6 @@ import { ENDPOINTS } from './endpoints';
 
 const BASE = ENDPOINTS.pets;
 
-// بيحوّل قيم الفورم لـ FormData (الباك بيستقبل الصورة في حقل اسمه ImageURL)
-// keepEmpty: أسماء حقول نصية نبعتها حتى لو فاضية (عشان المستخدم يقدر يمسح قيمتها في التعديل)
 export const buildPetFormData = (values, imageFile = null, keepEmpty = []) => {
   const formData = new FormData();
   Object.entries(values).forEach(([key, value]) => {
@@ -15,33 +13,28 @@ export const buildPetFormData = (values, imageFile = null, keepEmpty = []) => {
   if (imageFile) formData.append('ImageURL', imageFile);
   return formData;
 };
-
-// GET /pets/adoption  (عام، بدون توكن)
-// ملحوظة: الباك الحالي مش بيقرأ أي query params هنا (البحث والفلترة لسه ناقصين في الباك)
 export const getAdoptionPets = async (params = {}) => {
   const { data } = await api.get(`${BASE}/adoption`, { params });
-  return data; // { message, count, data: [...] }
+  return data;
 };
 
-// GET /pets/my-pets
+
 export const getMyPets = async () => {
   const { data } = await api.get(`${BASE}/my-pets`);
   return data;
 };
 
-// GET /pets/:id  -> { mode: 'owner_view' | 'adoption_view', data }
 export const getPetById = async (id) => {
   const { data } = await api.get(`${BASE}/${id}`);
   return data;
 };
 
-// POST /pets  (multipart)
+
 export const addPet = async (values, imageFile = null) => {
   const { data } = await api.post(BASE, buildPetFormData(values, imageFile));
   return data;
 };
 
-// PATCH /pets/:id  (multipart)
 export const updatePet = async (id, values, imageFile = null) => {
   const { data } = await api.patch(
     `${BASE}/${id}`,
@@ -50,13 +43,11 @@ export const updatePet = async (id, values, imageFile = null) => {
   return data;
 };
 
-// DELETE /pets/:id
 export const deletePet = async (id) => {
   const { data } = await api.delete(`${BASE}/${id}`);
   return data;
 };
 
-// PATCH /pets/:id/status  (للأدمن، وبيستخدم في لوحة الأدمن)
 export const updatePetStatus = async (id, body) => {
   const { data } = await api.patch(`${BASE}/${id}/status`, body);
   return data;

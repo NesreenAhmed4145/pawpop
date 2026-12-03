@@ -271,7 +271,7 @@ exports.createAccommodation = async (req, res) => {
 exports.updateAccommodation = async (req, res) => {
     let t;
     let oldImageUrl = null;
-    let committed = false; // بعد الـ commit الصورة الجديدة بقت مستخدمة، فما تتمسحش
+    let committed = false; 
     const discardUpload = () => {
         if (req.file && !committed) removeFromUploads(`/uploads/${req.file.filename}`);
     };
@@ -290,7 +290,7 @@ exports.updateAccommodation = async (req, res) => {
         if (b.DistanceKm !== undefined) updates.DistanceKm = parseDistance(b.DistanceKm);
         if (b.PricePerNight !== undefined) updates.PricePerNight = parsePrice(b.PricePerNight);
         if (b.ImageURL !== undefined) updates.ImageURL = optionalText(b.ImageURL, 'ImageURL', 255);
-        // لو اترفع ملف جديد، هو اللي بيحل محل الصورة القديمة
+
         if (req.file) {
             oldImageUrl = accommodation.ImageURL;
             updates.ImageURL = `/uploads/${req.file.filename}`;

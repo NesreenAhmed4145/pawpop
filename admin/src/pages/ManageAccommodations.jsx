@@ -10,8 +10,8 @@ import {
 } from '../services/adminApi'
 import Modal from '../components/Modal'
 
-const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] // نفس المسموح في الباك (uploadMiddleware)
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024 // 5MB زي الباك
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] 
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024 
 
 const TYPE_SUGGESTIONS = ['Hotel', 'Villa', 'Apartment', 'Resort', 'Chalet', 'Farm']
 
@@ -49,8 +49,8 @@ export default function ManageAccommodations() {
   const [items, setItems] = useState([])
   const [amenities, setAmenities] = useState([])
   const [loading, setLoading] = useState(true)
-  const [notice, setNotice] = useState(null) // { type, text }
-  const [editing, setEditing] = useState(null) // null | 'new' | accommodation
+  const [notice, setNotice] = useState(null) 
+  const [editing, setEditing] = useState(null)
 
   const load = useCallback(async () => {
     try {
@@ -87,7 +87,6 @@ export default function ManageAccommodations() {
 
   return (
     <div className="p-6 md:p-8 space-y-6 bg-sand-soft/30 min-h-screen font-sans text-cocoa">
-      {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h1 className="text-3xl font-extrabold text-cocoa">Accommodations</h1>
         <button 
@@ -98,7 +97,6 @@ export default function ManageAccommodations() {
         </button>
       </div>
 
-      {/* Notice Banner */}
       {notice && (
         <div 
           className={`p-4 rounded-xl text-sm border cursor-pointer transition-all ${
@@ -112,7 +110,6 @@ export default function ManageAccommodations() {
         </div>
       )}
 
-      {/* Main Content Card */}
       <div className="bg-white border border-edge rounded-2xl shadow-sm overflow-hidden">
         {loading ? (
           <p className="text-cocoa/70 p-8 text-center text-sm">Loading…</p>
@@ -203,7 +200,6 @@ function AccommodationForm({ accommodation, amenities, onAmenityCreated, onClose
   const [imageFile, setImageFile] = useState(null)
   const fileRef = useRef(null)
 
-  // معاينة الصورة المختارة (وبنفرّغ الـ URL المؤقت لما يتغير)
   const preview = useMemo(() => (imageFile ? URL.createObjectURL(imageFile) : ''), [imageFile])
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview])
   const currentImage = isEdit && accommodation.ImageURL ? assetUrl(accommodation.ImageURL) : ''

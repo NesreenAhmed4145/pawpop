@@ -72,7 +72,6 @@ export default function AccommodationDetailsPage() {
     }
   };
 
-  // بنبعت التواريخ اللي اختارها المستخدم لصفحة الحجز في الرابط
   const bookingQuery = new URLSearchParams({ checkIn, checkOut, guests, pets }).toString();
 
   return (

@@ -6,7 +6,6 @@ const api = axios.create({
   timeout: 15000
 });
 
-// 1) إضافة التوكن لكل طلب
 api.interceptors.request.use((config) => {
   const token = storage.getToken();
   if (token) {
@@ -15,10 +14,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// 2) لو التوكن مش صالح: امسحيه وبلّغي الـ AuthContext يعمل logout
-// الـ auth middleware في الباك بيرجّع:
-//   401 لو مفيش توكن، و 403 برسالة "Invalid or expired token!" لو التوكن باظ أو انتهى
-// (403 برسالة تانية، زي "Admin privileges required"، مش بتعمل logout)
 const INVALID_TOKEN_MESSAGE = 'Invalid or expired token!';
 
 api.interceptors.response.use(
@@ -36,7 +31,6 @@ api.interceptors.response.use(
   }
 );
 
-// الباك أحياناً بيرجّع الرسالة في message وأحياناً في error، فالدالة دي بتوحّدهم
 export const getErrorMessage = (error, fallback = 'Something went wrong. Please try again.') => {
   if (error.response) {
     const data = error.response.data;

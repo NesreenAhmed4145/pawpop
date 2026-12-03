@@ -1,13 +1,19 @@
 import back from "../../assets/img/back.svg";
 import { Link } from "react-router-dom";
 import icon from "../../assets/img/Pawpop Pet Care1.png";
+import iconDark from "../../assets/img/Dog and Cat Heart Emblem.png";
+
+
 import { FaPhone } from "react-icons/fa6";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 
+import useTheme from "../../hooks/useTheme";
 
 
 function Footer() {
+  const { theme } = useTheme();
+  
   return (
     <>
       <footer className="relative w-full min-h-[300px] mt-auto">
@@ -69,9 +75,8 @@ function Footer() {
                 <li className="flex gap-2"><MdEmail /> Info@pawpop.com</li>
               </ul>
             </div>
-
             <div className="text-center">
-              <img src={icon} alt="icon" className="h-50 " />
+              <img src={theme === "dark" ? iconDark : icon} alt="icon" className="h-50 " />
               <h2 className="text-4xl font-bold text-brand">PawPop</h2>
               <p className="text-xl text-text-body font-semibold mb-8">
                 Everything your pet needs, all in one place.

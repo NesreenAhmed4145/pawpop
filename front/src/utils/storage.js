@@ -1,6 +1,5 @@
 import { STORAGE_KEYS } from './constants';
 
-// كل العمليات جوه try/catch لأن localStorage ممكن يفشل (وضع الخصوصية مثلاً)
 const safeGet = (key) => {
   try {
     return window.localStorage.getItem(key);
@@ -13,7 +12,6 @@ const safeSet = (key, value) => {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    /* ignore */
   }
 };
 

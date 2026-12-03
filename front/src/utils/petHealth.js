@@ -1,12 +1,9 @@
-// كل دوال الحيوان والصحة في مكان واحد (OwnerPetCard / MyPetsPage / PetProfilePage)
 import { getAppointments, getCareTasks, getVaccinations } from "../services/healthService";
 
-export const REMINDER_WINDOW_DAYS = 90; // نافذة "Care reminders"
-export const DUE_SOON_DAYS = 30; // أقل من كده = "Due soon"
+export const REMINDER_WINDOW_DAYS = 90; 
+export const DUE_SOON_DAYS = 30; 
 
-/* ---------- أساسيات ---------- */
 
-// الباك بيرجّع غالباً { data: [...] }
 export const toList = (res) => (Array.isArray(res) ? res : Array.isArray(res?.data) ? res.data : []);
 
 export const petId = (pet) => pet?.PetID ?? pet?.id;
@@ -19,7 +16,6 @@ export const formatShortDate = (value) => {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 };
 
-// عدد الأيام من النهارده (سالب = فات الميعاد)
 export const daysUntil = (value) => {
   if (!value) return null;
   const target = new Date(value);
@@ -30,7 +26,6 @@ export const daysUntil = (value) => {
   return Math.round((target - today) / 86400000);
 };
 
-// عمر الحيوان من تاريخ الميلاد
 export function calculateAge(birthDate) {
   if (!birthDate) return "";
 
@@ -56,19 +51,16 @@ export function calculateAge(birthDate) {
   return years === 1 ? "1 year" : `${years} years`;
 }
 
-// حالة الصحة -> نص ولون من index.css
 export const HEALTH_BADGE = {
   overdue: { label: "Overdue", cls: "bg-danger-bg text-danger" },
   "due-soon": { label: "Due soon", cls: "bg-section text-text-secondary" },
   ok: { label: "Up to date", cls: "bg-success-bg text-success" },
 };
 
-/* ---------- ملخص الصحة ---------- */
 
 const isFinished = (status) =>
   ["cancelled", "canceled", "completed", "done"].includes(String(status || "").toLowerCase());
 
-// تذكيرات التطعيمات: آخر NextDueDate لكل تطعيم (عشان مايتكررش لو اتاخد قبل كده)
 const vaccineReminders = (pet, vaccinations) => {
   const latest = new Map();
   vaccinations.forEach((v) => {
@@ -105,7 +97,6 @@ const careReminders = (pet, tasks) =>
       date: t.ScheduleDate,
     }));
 
-// بيحوّل التطعيمات والمواعيد والـ care لملخص جاهز للعرض
 export function summarizeHealth(pet, vaccinations = [], appointments = [], careTasks = []) {
   const reminders = [
     ...vaccineReminders(pet, vaccinations),
@@ -121,7 +112,7 @@ export function summarizeHealth(pet, vaccinations = [], appointments = [], careT
   const overdueVaccines = vaccines.filter((r) => r.daysLeft < 0).length;
   const dueSoonVaccines = vaccines.filter((r) => r.daysLeft >= 0 && r.daysLeft <= DUE_SOON_DAYS).length;
 
-  let status = "ok"; // 'overdue' | 'due-soon' | 'ok'
+  let status = "ok";
   if (overdueVaccines > 0) status = "overdue";
   else if (dueSoonVaccines > 0) status = "due-soon";
 
@@ -130,7 +121,7 @@ export function summarizeHealth(pet, vaccinations = [], appointments = [], careT
     appointments,
     careTasks,
     reminders,
-    nextVaccine: vaccines[0] || null, // الأقرب (أو الأكثر تأخيراً)
+    nextVaccine: vaccines[0] || null,
     nextAppointment: ofType("appointment").find((r) => r.daysLeft >= 0) || null,
     overdueVaccines,
     dueSoonVaccines,
@@ -138,7 +129,6 @@ export function summarizeHealth(pet, vaccinations = [], appointments = [], careT
   };
 }
 
-// ملخص حيوان واحد. getMyPets بيرجّع البيانات الصحية مع الحيوان؛ لو مش جاية بنطلبها
 export async function getPetHealth(pet) {
   if (Array.isArray(pet.Vaccinations) && Array.isArray(pet.Appointments) && Array.isArray(pet.CareSchedules)) {
     return summarizeHealth(pet, pet.Vaccinations, pet.Appointments, pet.CareSchedules);
@@ -152,13 +142,11 @@ export async function getPetHealth(pet) {
   return summarizeHealth(pet, value(vac), value(apt), value(care));
 }
 
-// ملخص كل الحيوانات: { [PetID]: summary }
 export async function getPetsHealthOverview(pets) {
   const entries = await Promise.all(pets.map(async (pet) => [petId(pet), await getPetHealth(pet)]));
   return Object.fromEntries(entries);
 }
 
-// إحصائيات صفحة My Pets (التطعيمات المستحقة = متأخرة أو قريبة)
 export function buildOverviewStats(pets, healthByPet) {
   const all = Object.values(healthByPet);
   const count = (fn) => all.reduce((sum, h) => sum + fn(h), 0);

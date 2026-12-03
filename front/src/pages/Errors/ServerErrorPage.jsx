@@ -5,7 +5,7 @@ export default function ServerErrorPage() {
         <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center px-6 py-12 font-sans">
             <div className="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 
-                {/* القسم الأيمن: النصوص والأزرار (مطابق للصورة) */}
+               
                 <div className="text-left flex flex-col items-start order-2 md:order-1">
                     <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#8C7A6B] uppercase mb-2">
                         A LITTLE HICCUP
@@ -40,10 +40,8 @@ export default function ServerErrorPage() {
                     </div>
                 </div>
 
-                {/* القسم الأيسر: الشكل البيضاوي ومكان الكلب الفارغ بدون أي أنيميشن */}
                 <div className="flex justify-center items-center order-1 md:order-2">
                     <div className="w-[340px] h-[260px] sm:w-[420px] sm:h-[320px] bg-[#EFECE6] rounded-full flex items-center justify-center relative shadow-sm">
-                        {/* مكان الصورة فارغ تماماً - يمكنك وضع صورتك هنا */}
                         <img 
                             src="./paw-logo2.png" 
                             alt="Server Error Illustration" 

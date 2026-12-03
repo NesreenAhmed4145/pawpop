@@ -19,17 +19,13 @@ import {
   toList,
 } from "../../utils/petHealth";
 
-// عدّلي المسارات دي حسب الـ router عندك
 const ROUTES = {
   list: "/my-pets",
   edit: (id) => `/my-pets/${id}/edit`,
 };
 
-// التابات اللي ليها بيانات فعلاً في الباك (مفيش Notes / Allergies / Medications / Microchip عندكم)
 const TABS = ["Overview", "Health", "Vaccinations", "Appointments", "Care"];
 
-// حقول الحيوان زي ما هي في الباك: Name, Species, Breed, Gender, BirthDate, Weight,
-// Color, IsNeutered, VetName, Description, ImageURL
 function normalizePet(pet) {
   const age = calculateAge(pet.BirthDate);
   return {
@@ -39,7 +35,7 @@ function normalizePet(pet) {
     gender: pet.Gender || "",
     age,
     born: pet.BirthDate ? `${formatShortDate(pet.BirthDate)}${age ? ` (${age})` : ""}` : "",
-    weight: pet.Weight ? `${Number(pet.Weight)} kg` : "", // الباك بيرجّع الوزن كنص ("22.00")
+    weight: pet.Weight ? `${Number(pet.Weight)} kg` : "", 
     colour: pet.Color || "",
     neutered: pet.IsNeutered === null || pet.IsNeutered === undefined ? "" : pet.IsNeutered ? "Yes" : "No",
     vet: pet.VetName || "",
@@ -48,7 +44,6 @@ function normalizePet(pet) {
   };
 }
 
-// ---------- مكونات صغيرة ----------
 function InfoTile({ label, value, children }) {
   return (
     <div className="rounded-xl bg-sand px-4 py-3.5">
@@ -60,7 +55,7 @@ function InfoTile({ label, value, children }) {
 
 function Card({ title, action, children, className = "" }) {
   return (
-    <section className={`rounded-xl border border-edge bg-white p-6 sm:p-7 ${className}`}>
+    <section className={`rounded-xl border bg-card p-6 sm:p-7 ${className}`}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2.5 text-xl font-bold text-text-heading">{title}</h2>
         {action}
@@ -112,8 +107,8 @@ function ReminderModal({ onClose, onSave }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm" onClick={() => !saving && onClose()}>
-      <form onSubmit={submit} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-2xl border border-edge bg-white p-7 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 dark:bg-black/60 p-4 backdrop-blur-sm" onClick={() => !saving && onClose()}>
+      <form onSubmit={submit} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-2xl border bg-card p-7 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-text-heading">New reminder</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-text-secondary hover:text-text-heading">
@@ -156,14 +151,13 @@ function ReminderButton({ onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-white px-4 py-1.5 text-sm font-medium text-text-body transition hover:bg-sand-soft"
+      className="inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-1.5 text-sm font-medium text-text-body transition hover:bg-sand-soft"
     >
       <Plus size={15} /> Reminder
     </button>
   );
 }
 
-// ---------- الصفحة ----------
 export default function PetProfilePage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -181,7 +175,6 @@ export default function PetProfilePage() {
   const [deleteError, setDeleteError] = useState("");
   const [reminderOpen, setReminderOpen] = useState(false);
 
-  // التطعيمات والمواعيد والـ care: GET /pets/:id/{vaccinations|appointments|care} (للمالك بس)
   const loadHealth = useCallback(async () => {
     const [v, a, c] = await Promise.allSettled([getVaccinations(id), getAppointments(id), getCareTasks(id)]);
     setHealthUnavailable([v, a, c].every((r) => r.status === "rejected"));
@@ -195,14 +188,13 @@ export default function PetProfilePage() {
       setLoading(true);
       setError("");
       try {
-        // GET /pets/:id -> { mode: 'owner_view' | 'adoption_view', data }
         const res = await getPetById(id);
         if (cancelled) return;
         setRawPet(res?.data ?? res);
         const owner = res?.mode ? res.mode === "owner_view" : true;
         setIsOwner(owner);
         setLoading(false);
-        if (owner) await loadHealth(); // الزائر مالوش صلاحية على بيانات الصحة
+        if (owner) await loadHealth(); 
       } catch (err) {
         if (cancelled) return;
         setError(err.response?.status === 404 ? "We couldn't find this pet." : getErrorMessage(err, "Could not load this pet."));
@@ -220,7 +212,6 @@ export default function PetProfilePage() {
     [rawPet, lists]
   );
 
-  // القادمة بس (المواعيد اللي فاتت ومتعلّمتش Completed مابتتعرضش هنا)
   const upcomingAppointments = summary?.reminders.filter((r) => r.type === "appointment" && r.daysLeft >= 0) ?? [];
   const careSchedule = summary?.reminders.filter((r) => r.type !== "appointment") ?? [];
   const openCareTasks = lists.care.filter((c) => !c.IsCompleted).length;
@@ -237,29 +228,27 @@ export default function PetProfilePage() {
     }
   };
 
-  // POST /pets/:id/care  { TaskName, ScheduleDate }
   const addReminder = async (body) => {
     await addCareTask(id, body);
     setReminderOpen(false);
     await loadHealth();
   };
 
-  // PATCH /pets/:id/care/:careId  { IsCompleted }
   const toggleCare = async (task) => {
     const next = !task.IsCompleted;
     setLists((l) => ({ ...l, care: l.care.map((t) => (t === task ? { ...t, IsCompleted: next } : t)) }));
     try {
       await updateCareTask(id, task.CareID, { IsCompleted: next });
     } catch {
-      loadHealth(); // رجّعي الحالة الحقيقية من السيرفر لو فشل التحديث
+      loadHealth(); 
     }
   };
 
-  if (loading) return <div className="min-h-screen bg-white"><LoadingPage /></div>;
+  if (loading) return <div className="min-h-screen bg-card"><LoadingPage /></div>;
 
   if (error || !pet) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-4 text-center">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center bg-card px-4 text-center">
         <PawPrint size={44} className="text-text-secondary" />
         <p className="mt-4 text-lg font-semibold text-text-title">{error || "Pet not found."}</p>
         <Link to={ROUTES.list} className="mt-5 rounded-full bg-cocoa px-6 py-2.5 text-sm font-semibold text-white hover:bg-cocoa-hover">
@@ -270,11 +259,10 @@ export default function PetProfilePage() {
   }
 
   const subtitle = [pet.species, pet.breed, pet.gender, pet.age].filter(Boolean).join(" · ");
-  // الزائر (adoption_view) مالوش تابات الصحة
   const tabs = isOwner ? TABS : ["Overview"];
 
   return (
-    <div className="min-h-screen bg-white pb-16">
+    <div className="min-h-screen bg-card pb-16">
       {/* Header */}
       <section className="border-b border-edge bg-sand-soft">
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
@@ -315,7 +303,7 @@ export default function PetProfilePage() {
                     setConfirmOpen(true);
                   }}
                   aria-label={`Delete ${pet.name}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-white text-danger transition hover:bg-danger-bg"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border bg-card text-danger transition hover:bg-danger-bg"
                 >
                   <Trash2 size={17} />
                 </button>
@@ -337,7 +325,7 @@ export default function PetProfilePage() {
                   aria-selected={tab === t}
                   onClick={() => setTab(t)}
                   className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
-                    tab === t ? "bg-white text-text-heading shadow-sm" : "text-text-secondary hover:text-text-heading"
+                    tab === t ? "bg-card text-text-heading shadow-sm" : "text-text-secondary hover:text-text-heading"
                   }`}
                 >
                   {t}

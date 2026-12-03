@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { getErrorMessage } from '../../services/api';
+import icon from  "/paw-logo2.png";
+import iconDark from  "/paw-logo3.png";
+
+import useTheme from "../../hooks/useTheme";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -9,8 +13,8 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+const { theme } = useTheme();
 
-  // جاية من صفحة التسجيل بعد إنشاء الحساب؟
   const justRegistered = Boolean(location.state?.registered);
 
   const [values, setValues] = useState({ email: location.state?.email || '', password: '' });
@@ -43,7 +47,6 @@ export default function LoginPage() {
     setFormError('');
     try {
       await login(values.email.trim(), values.password);
-      // بعد نجاح الدخول: على البروفايل (أو الصفحة المحمية اللي كان رايحلها)
       const destination = location.state?.from?.pathname || '/profile';
       navigate(destination, { replace: true });
     } catch (error) {
@@ -119,7 +122,7 @@ export default function LoginPage() {
         {/* الصورة والجملة الترحيبية */}
         <aside className="order-1 flex flex-col items-center justify-center gap-3 bg-brand/10 px-6 py-8 text-center md:order-2 md:gap-5 md:p-10">
           <img
-            src="/paw-logo2.png"
+            src={theme === "dark" ? iconDark : icon}
             alt="Paw logo"
             className="h-24 w-24 object-contain sm:h-32 sm:w-32 md:h-52 md:w-52 lg:h-64 lg:w-64"
           />
@@ -135,7 +138,6 @@ export default function LoginPage() {
   );
 }
 
-// ---- مكونات محلية (كانت في components/ui قبل ما يتشالوا) ----
 
 function Spinner({ size = 20 }) {
   return (
@@ -159,7 +161,7 @@ const buttonVariants = {
 
 function Button({
   children,
-  variant = 'primary', // primary | outline
+  variant = 'primary',  
   type = 'button',
   loading = false,
   fullWidth = false,

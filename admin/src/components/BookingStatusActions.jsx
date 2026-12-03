@@ -1,4 +1,3 @@
-// نفس الانتقالات المسموحة في الباك إند (bookingController ALLOWED_TRANSITIONS)
 export const ALLOWED_TRANSITIONS = {
   pending: ['confirmed', 'cancelled'],
   confirmed: ['completed', 'cancelled'],
@@ -6,7 +5,6 @@ export const ALLOWED_TRANSITIONS = {
   completed: [],
 }
 
-// لون الزرار = لون الحالة اللي هتتحول لها (نفس ألوان StatusBadge)
 const BUTTONS = {
   confirmed: {
     label: 'Confirm',

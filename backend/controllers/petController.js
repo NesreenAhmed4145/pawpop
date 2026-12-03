@@ -108,7 +108,6 @@ const newPet = await Pet.create({
         try {
             const userId = req.user.UserID;
 
-            // بنرجّع التطعيمات والمواعيد والـ care مع كل حيوان (طلب واحد بدل 3 طلبات لكل حيوان)
             const pets = await Pet.findAll({
                 where: { UserID: userId },
                 include: [
@@ -307,7 +306,6 @@ const newPet = await Pet.create({
                 return res.status(403).json({ message: "Access denied! You are not authorized to delete this pet." });
             }
 
-            // نمسح البيانات المرتبطة الأول في transaction عشان الـ foreign keys ماتمنعش الحذف
             await sequelize.transaction(async (t) => {
                 const where = { PetID: pet.PetID };
                 await Vaccination.destroy({ where, transaction: t });

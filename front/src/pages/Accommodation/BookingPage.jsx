@@ -8,7 +8,6 @@ import BookingForm from '../../components/booking/BookingForm';
 export default function BookingPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  // التواريخ اللي المستخدم اختارها في صفحة التفاصيل بتيجي في الرابط بعد علامة ?
   const [searchParams] = useSearchParams();
 
   const [place, setPlace] = useState(null);

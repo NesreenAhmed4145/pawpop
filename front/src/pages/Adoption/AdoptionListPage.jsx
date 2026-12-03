@@ -162,7 +162,7 @@ function AdoptionListPage() {
                 className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
                   state.selectedType === "All"
                     ? "bg-brand text-white shadow-md"
-                    : "border border-field-line bg-white text-text-title hover:bg-brand-hover hover:text-white"
+                    : "border border-field-line bg-card text-text-title hover:bg-brand-hover hover:text-brand-contrast"
                 }`}
                 onClick={() => dispatch({ type: "SET_TYPE", payload: "All" })}
               >
@@ -173,7 +173,7 @@ function AdoptionListPage() {
                 className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
                   state.selectedType === "Dog"
                     ? "bg-brand text-white shadow-md"
-                    : "border border-field-line bg-white text-text-title hover:bg-brand-hover hover:text-white"
+                    : "border border-field-line bg-card text-text-title hover:bg-brand-hover hover:text-brand-contrast"
                 }`}
                 onClick={() => dispatch({ type: "SET_TYPE", payload: "Dog" })}
               >
@@ -184,7 +184,7 @@ function AdoptionListPage() {
                 className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
                   state.selectedType === "Cat"
                     ? "bg-brand text-white shadow-md"
-                    : "border border-field-line bg-white text-text-title hover:bg-brand-hover hover:text-white"
+                    : "border border-field-line bg-card text-text-title hover:bg-brand-hover hover:text-brand-contrast"
                 }`}
                 onClick={() => dispatch({ type: "SET_TYPE", payload: "Cat" })}
               >
@@ -215,7 +215,7 @@ function AdoptionListPage() {
             </div>
 
             <select
-              className="rounded-lg border border-field-line bg-white px-3 py-2 text-sm sm:text-base text-text-body outline-none"
+              className="rounded-lg border border-field-line bg-field  px-3 py-2 text-sm sm:text-base text-text-body outline-none"
               value={state.selectedSort}
               onChange={(e) =>
                 dispatch({

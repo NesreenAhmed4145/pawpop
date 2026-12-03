@@ -10,7 +10,6 @@ import { getErrorMessage } from "../../services/api";
 import { formatDate } from "../../utils/formatters";
 import { buildOverviewStats, getPetsHealthOverview, petId, petName, toList } from "../../utils/petHealth";
 
-// عدّلي المسارات دي حسب الـ router عندك
 const ROUTES = {
   add: "/my-pets/new",
   profile: (id) => `/my-pets/${id}`,
@@ -19,7 +18,7 @@ const ROUTES = {
 
 function StatCard({ icon: Icon, value, label }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-edge bg-white px-5 py-4 shadow-sm">
+    <div className="flex items-center gap-4 rounded-xl border border-edge bg-card px-5 py-4 shadow-sm">
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sand-soft text-text-secondary">
         <Icon size={22} />
       </span>
@@ -41,7 +40,7 @@ function CareReminders({ reminders, loading }) {
   const icons = { vaccine: Syringe, appointment: Stethoscope, care: CalendarDays };
 
   return (
-    <aside className="h-fit rounded-xl border border-edge bg-white p-6 shadow-sm">
+    <aside className="h-fit rounded-xl border border-edge bg-card p-6 shadow-sm">
       <div className="flex items-center gap-3">
         <CalendarDays size={22} className="text-text-secondary" />
         <h2 className="text-xl font-bold text-text-title">Care reminders</h2>
@@ -81,12 +80,11 @@ function CareReminders({ reminders, loading }) {
 export default function MyPetsPage() {
   const navigate = useNavigate();
   const [pets, setPets] = useState([]);
-  const [health, setHealth] = useState({}); // { [PetID]: summary }
+  const [health, setHealth] = useState({});  
   const [loading, setLoading] = useState(true);
   const [healthLoading, setHealthLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // حالة نافذة تأكيد الحذف
   const [petToDelete, setPetToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
@@ -98,7 +96,7 @@ export default function MyPetsPage() {
     try {
       const list = toList(await getMyPets());
       setPets(list);
-      setLoading(false); // الكروت تظهر فوراً، والصحة تتحمّل بعدها
+      setLoading(false); 
       setHealth(await getPetsHealthOverview(list));
     } catch (err) {
       setError(getErrorMessage(err, "Could not load your pets."));
@@ -123,7 +121,6 @@ export default function MyPetsPage() {
     setDeleteError("");
   };
 
-  // بيمسح من الداتابيز عن طريق الـ API، ولو نجح بس بنشيله من الشاشة
   const confirmDelete = async () => {
     if (!petToDelete) return;
     const id = petId(petToDelete);
@@ -151,7 +148,7 @@ export default function MyPetsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       {/* Header */}
       <section className="border-b border-edge bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">

@@ -6,7 +6,6 @@ export const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => storage.getTheme() || 'light');
 
-  // بنحط data-theme على <html> والألوان كلها CSS variables في theme.css
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     storage.setTheme(theme);
@@ -24,5 +23,4 @@ export function ThemeProvider({ children }) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
-// alias لو في مكان بيستخدم الاسم القديم
 export const Theme = ThemeProvider;

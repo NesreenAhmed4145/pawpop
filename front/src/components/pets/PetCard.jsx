@@ -27,7 +27,7 @@ function PetCard({ pet, onAdopt }) {
   };
 
   return (
-    <article className="w-full max-w-[380px] group overflow-hidden rounded-2xl border border-[#F0E5DF] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="w-full max-w-[380px] group overflow-hidden rounded-2xl border border-[#F0E5DF] dark:border-edge bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative h-100 w-full overflow-hidden">
         <img
           src={assetUrl(pet.ImageURL)}
@@ -35,14 +35,14 @@ function PetCard({ pet, onAdopt }) {
           className="size-fit object-contain transition duration-500 group-hover:scale-105"
         />
 
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand shadow-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-brand shadow-sm">
           ● {pet.Status}
         </span>
 
         <button
           type="button"
           onClick={handleFavorite}
-          className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-xl hover:scale-110 transition"
+          className="absolute top-6 right-6 w-10 h-10 rounded-full bg-card shadow-md flex items-center justify-center text-xl hover:scale-110 transition"
           aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
         >
           {favorite ? (

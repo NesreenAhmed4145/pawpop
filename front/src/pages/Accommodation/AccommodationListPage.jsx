@@ -8,7 +8,6 @@ import Loader from '../Accommodation/Loader';
 
 const EMPTY_FILTERS = { types: [], maxPrice: '', minRating: 0, facilities: [] };
 
-// بيرجّع أسماء الـ amenities حتى لو الحقل مش موجود
 const amenityNames = (place) => (place.Amenities || []).map((item) => item.Name);
 
 export default function AccommodationListPage() {
@@ -80,7 +79,6 @@ export default function AccommodationListPage() {
     setLocation('');
   };
 
-  // الشرايح اللي بتظهر فوق النتايج، وكل واحدة ليها زرار X يشيلها
   const chips = [
     ...filters.types.map((type) => ({
       key: `type-${type}`,
