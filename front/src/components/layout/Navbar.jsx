@@ -61,6 +61,11 @@ const { theme } = useTheme();
               </Link>
             </li>
             <li>
+              <Link to="/about" onClick={closeMenu} className={navLinkStyle}>
+                About Us
+              </Link>
+            </li>
+            <li>
               <Link to="/contact" onClick={closeMenu} className={navLinkStyle}>
                 Contact
               </Link>

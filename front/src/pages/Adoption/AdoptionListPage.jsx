@@ -60,7 +60,7 @@ function AdoptionListPage() {
         const [response] = await Promise.all([
           getAdoptionPets(),
 
-          new Promise((resolve) => setTimeout(resolve, 5000)),
+          new Promise((resolve) => setTimeout(resolve, 2000)),
         ]);
 
         dispatch({
