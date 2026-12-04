@@ -1,131 +1,124 @@
 @import "tailwindcss";
 
-/* لو استخدمتي dark: في أي مكان، هيتبع الـ data-theme اللي ThemeContext بيحطه على <html> */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* ---------- ألوان الثيم (Light / Dark) ---------- */
 :root,
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   --page: #fff;
-  --surface: #F8F5F1;
-  --line: #D8CCC0;
-  --section:#f4eae5;
+  --surface: #f8f5f1;
+  --line: #d8ccc0;
+  --section: #f4eae5;
 
-  --ink: #4F2308;
-  --muted: #806B5C;
+  --ink: #4f2308;
+  --muted: #806b5c;
 
-  --brand: #4F2308;
-  --brand-hover: #6A3518;
-  --brand-contrast: #FFFFFF;
+  --brand: #4f2308;
+  --brand-hover: #6a3518;
+  --brand-contrast: #ffffff;
 
-  --field: #FFFFFF;
-  --field-line: #D8CCC0;
+  --field: #ffffff;
+  --field-line: #d8ccc0;
 
-  --danger: #C0392B;
-  --danger-bg: #FDECEA;
+  --danger: #c0392b;
+  --danger-bg: #fdecea;
 
-  --success: #2F7D4F;
-  --success-bg: #E8F5EC;
+  --success: #2f7d4f;
+  --success-bg: #e8f5ec;
 
---rose : #da6d8f;
---text-heading: #4F2308;  
---text-title: #684027;    
---text-body: #765640;     
---text-secondary: rgb(97, 69, 46); 
---text-muted: #A89584;
+  --rose: #da6d8f;
+  --text-heading: #4f2308;
+  --text-title: #684027;
+  --text-body: #765640;
+  --text-secondary: rgb(97, 69, 46);
+  --text-muted: #a89584;
 
-  /* ألوان صفحة البروفايل (كانت ثابتة في @theme، اتنقلت هنا بنفس القيم) */
   --sand: #e8e0d8;
   --sand-soft: #efe8e1;
   --cocoa: #5c4d45;
   --cocoa-hover: #4a3d37;
   --edge: #eadfd3;
+  --loader: #5b3526;
 
-  /* MeowLoader */
-  --loader: #5B3526;
+  color-scheme: light;
+  --body-fg: #000000; 
+  --card: #ffffff;
+  --edge: #eadfd3; 
+  --sand: #e8e0d8; 
+  --sand-soft: #efe8e1; 
+  --cocoa: #5c4d45; 
+  --cocoa-hover: #4a3d37; 
+  --card-shadow:0 1px 3px rgb(80 40 10 / 0.08), 0 8px 24px rgb(80 40 10 / 0.04);
 
+  --brand-fg: #4f2308;
+  --brand-active: #4f2308;
+  --danger-contrast: #ffffff;
+  --btn-disabled: #e8e0d8;
+  --placeholder: #a89584;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --info: #806b5c;
+  --info-bg: #f4eae5;
 
-
-    color-scheme: light;
-  --body-fg: #000000;                 /* browser default text color = no visible change */
-  --card: #FFFFFF;
-  --edge: #eadfd3;                    /* was static --color-edge */
-  --sand: #e8e0d8;                    /* was static */
-  --sand-soft: #efe8e1;               /* was static */
-  --cocoa: #5c4d45;                   /* was static */
-  --cocoa-hover: #4a3d37;             /* was static */
-  --card-shadow: 0 1px 3px rgb(80 40 10 / 0.08), 0 8px 24px rgb(80 40 10 / 0.04);
-
-  --brand-fg: #4F2308;                /* = --brand, for text/icons */
-  --brand-active: #4F2308;            /* = --brand, so no visible change in light */
-  --danger-contrast: #FFFFFF;
-  --btn-disabled: #E8E0D8;            /* only used via dark: variants */
-  --placeholder: #A89584;
-  --warning: #B45309;  --warning-bg: #FEF3C7;   /* = current amber-700 / amber-100 */
-  --info: #806B5C;     --info-bg: #F4EAE5;
-
-  /* SUGGESTED: these four are undefined today, so Light Mode currently ignores them.
-     Adjust to your intended look. */
-  --accent: #8B5A3C;  --accent-hover: #6A3518;  --accent-contrast: #FFFFFF;
-  --chip: #efe8e1;    --chip-hover: #e8e0d8;
+  --accent: #8b5a3c;
+  --accent-hover: #6a3518;
+  --accent-contrast: #ffffff;
+  --chip: #efe8e1;
+  --chip-hover: #e8e0d8;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Backgrounds */
-  --page: #1F1915;          /* Main Background */
-  --surface: #2B211B;       /* Card Background */
-  --card: #2B211B;
-  --section: #4E3526;       /* Secondary Surface */
-  --sand: #634935;          /* Dark Brown */
-  --sand-soft: #4E3526;
+  --page: #1f1915;
+  --surface: #2b211b;
+  --card: #2b211b;
+  --section: #4e3526;
+  --sand: #634935;
+  --sand-soft: #4e3526;
   --chip: #634935;
-  --chip-hover: #6C5C51;
-  --field: #30251F;         /* Input Background */
+  --chip-hover: #6c5c51;
+  --field: #30251f;
 
-  /* Borders */
-  --line: #4E3526;          /* Border */
-  --edge: #634935;          /* Light Border */
-  --field-line: #634935;    /* Light Border */
+  --line: #4e3526;
+  --edge: #634935;
+  --field-line: #634935;
 
-  /* Text */
-  --ink: #E5DED7;
-  --muted: #AC9C90;
-  --text-heading: #E5DED7;
-  --text-title: #E5DED7;
-  --text-body: #D7C5B6;
-  --text-secondary: #D7C5B6;
-  --text-muted: #AC9C90;
-  --placeholder: #916F59;
-  --body-fg: #E5DED7;
+  --ink: #e5ded7;
+  --muted: #ac9c90;
+  --text-heading: #e5ded7;
+  --text-title: #e5ded7;
+  --text-body: #d7c5b6;
+  --text-secondary: #d7c5b6;
+  --text-muted: #ac9c90;
+  --placeholder: #916f59;
+  --body-fg: #e5ded7;
 
-  /* Buttons */
-  --brand: #8B5737;         /* Primary */
-  --brand-hover: #916F59;   /* Hover */
-  --brand-active: #634935;  /* Active */
-  --brand-contrast: #E5DED7;
-  --brand-fg: #C9B09D;      /* Peach: brand-colored TEXT/icons */
-  --cocoa: #6C5C51;         /* Secondary */
-  --cocoa-hover: #916F59;
-  --btn-disabled: #4E3526;  /* Disabled */
+  --brand: #8b5737;
+  --brand-hover: #916f59;
+  --brand-active: #634935;
+  --brand-contrast: #e5ded7;
+  --brand-fg: #c9b09d;
+  --cocoa: #6c5c51;
+  --cocoa-hover: #916f59;
+  --btn-disabled: #4e3526;
 
-  /* Accents */
-  --accent: #A78872;        /* Warm Tan */
-  --accent-hover: #C9B09D;  /* Peach */
-  --accent-contrast: #1F1915;
+  --accent: #a78872;
+  --accent-hover: #c9b09d;
+  --accent-contrast: #1f1915;
 
-  /* Status (tinted backgrounds are DERIVED: ~12% of the status color over #2B211B) */
-  --danger: #C77B6B;   --danger-bg: #3E2C25;   --danger-contrast: #1F1915;
-  --success: #8A9A72;  --success-bg: #363025;
-  --warning: #D6A66A;  --warning-bg: #403124;
-  --info: #A78872;     --info-bg: #3A2D25;
-  --rose: #C77B6B;     /* hearts; not in your palette, reusing Error */
+  --danger: #c77b6b;
+  --danger-bg: #3e2c25;
+  --danger-contrast: #1f1915;
+  --success: #8a9a72;
+  --success-bg: #363025;
+  --warning: #d6a66a;
+  --warning-bg: #403124;
+  --info: #a78872;
+  --info-bg: #3a2d25;
+  --rose: #c77b6b;
 
-  --card-shadow: 0 1px 3px rgb(0 0 0 / 0.40), 0 8px 24px rgb(0 0 0 / 0.30);
+  --card-shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
 }
-
-/* ---------- ربط الألوان بـ Tailwind (bg-page, text-ink, border-line, bg-brand ...) ---------- */
 @theme inline {
   --color-page: var(--page);
   --color-section: var(--section);
@@ -143,19 +136,18 @@
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
 
-    --color-rose: var(--rose);
+  --color-rose: var(--rose);
   --color-text-heading: var(--text-heading);
---color-text-title: var(--text-title);
---color-text-body: var(--text-body);
---color-text-secondary: var(--text-secondary);
---color-text-muted: var(--text-muted);
+  --color-text-title: var(--text-title);
+  --color-text-body: var(--text-body);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
 
   --color-sand: var(--sand);
   --color-sand-soft: var(--sand-soft);
   --color-cocoa: var(--cocoa);
   --color-cocoa-hover: var(--cocoa-hover);
   --color-edge: var(--edge);
-
 
   --color-card: var(--card);
   --color-edge: var(--edge);
@@ -178,36 +170,52 @@
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
   --shadow-card: var(--card-shadow);
-
 }
 
 @theme {
-  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
-  html { background-color: var(--page); }
-  body { background-color: var(--page); color: var(--body-fg); }
+  html {
+    background-color: var(--page);
+  }
+  body {
+    background-color: var(--page);
+    color: var(--body-fg);
+  }
 }
 
-/* Dark-only extras (nothing here affects Light Mode) */
-:root[data-theme='dark'] ::placeholder { color: var(--placeholder); opacity: 1; }
-:root[data-theme='dark'] input:-webkit-autofill,
-:root[data-theme='dark'] input:-webkit-autofill:focus {
+:root[data-theme="dark"] ::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+:root[data-theme="dark"] input:-webkit-autofill,
+:root[data-theme="dark"] input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
 }
-/* SweetAlert2 (used as a global in Contact.jsx and MyAdoptionRequestsPage.jsx) */
-:root[data-theme='dark'] .swal2-popup { background: var(--card); color: var(--ink); }
-:root[data-theme='dark'] .swal2-title,
-:root[data-theme='dark'] .swal2-html-container { color: var(--ink); }
-:root[data-theme='dark'] .swal2-confirm { background-color: var(--brand) !important; }
-:root[data-theme='dark'] .swal2-cancel  { background-color: var(--cocoa) !important; 
+
+:root[data-theme="dark"] .swal2-popup {
+  background: var(--card);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .swal2-title,
+:root[data-theme="dark"] .swal2-html-container {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .swal2-confirm {
+  background-color: var(--brand) !important;
+}
+:root[data-theme="dark"] .swal2-cancel {
+  background-color: var(--cocoa) !important;
 }
 
 @keyframes puppy-bounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
 
@@ -219,7 +227,6 @@
 .animate-puppy {
   animation: puppy-bounce 1.8s ease-in-out infinite;
 }
-
 
 .meow-loader {
   min-height: 100vh;
@@ -235,7 +242,9 @@
 
 .meow-loader h2 {
   color: var(--loader);
-  :root[data-theme='dark'] .meow-loader h2 { color: var(--text-heading); }
+  :root[data-theme="dark"] .meow-loader h2 {
+    color: var(--text-heading);
+  }
   font-size: clamp(28px, 5vw, 48px);
   font-weight: 800;
   font-family: "Comic Sans MS", cursive;
@@ -248,14 +257,15 @@
   border-radius: 25px;
   background: var(--loader);
 
-  :root[data-theme='dark'] .paw-track { border-color: var(--field-line); background: var(--section); }
+  :root[data-theme="dark"] .paw-track {
+    border-color: var(--field-line);
+    background: var(--section);
+  }
   display: flex;
   align-items: center;
   justify-content: space-around;
   overflow: hidden;
   padding: 12px;
-
-
 }
 
 .paw {
@@ -267,17 +277,20 @@
 }
 
 @keyframes pawAppear {
-  0%, 10% {
+  0%,
+  10% {
     opacity: 0;
     transform: scale(0.5) translateY(8px);
   }
 
-  30%, 70% {
+  30%,
+  70% {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 
-  90%, 100% {
+  90%,
+  100% {
     opacity: 0;
     transform: scale(0.5) translateY(-8px);
   }

@@ -86,23 +86,23 @@ function Favorite() {
                     </div>
 
                     <div className="flex-1 p-5 flex flex-col justify-center">
-                      <h3 className="font-serif text-3xl font-bold text-text-title mb-3">
+                      <h3 className="font-serif text-4xl font-bold text-text-title mb-3">
                         {pet.Name}
                       </h3>
 
-                      <p className="text-md text-text-body mb-4">
+                      <p className="text-lg text-text-body mb-4">
                         {pet.Species} • {calculateAge(pet.BirthDate)} •{" "}
                         {pet.Gender}
                       </p>
 
-                      <div className="flex items-center gap-2 text-md text-text-body mb-5">
+                      <div className="flex items-center gap-2 text-lg text-text-body mb-5">
                         <FaLocationDot />
                         <span>{pet.Location}</span>
                       </div>
 
                       <Link
                         to={`/PetDetails/${pet.PetID}`}
-                        className="rounded-full bg-section py-3 px-5 text-lg font-semibold text-text-secondary text-center hover:bg-brand-hover hover:text-white transition"
+                        className="rounded-full bg-section py-3 px-5 text-lg font-bold text-text-secondary text-center hover:bg-brand-hover hover:text-white transition"
                       >
                         View Details
                       </Link>

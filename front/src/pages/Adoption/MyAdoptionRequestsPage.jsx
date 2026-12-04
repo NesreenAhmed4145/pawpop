@@ -17,9 +17,7 @@ function RequestAdoption() {
       try {
         setLoading(true);
         setError("");
-
         const data = await getMyRequests();
-
         setRequests(Array.isArray(data) ? data : data?.data || []);
       } catch (err) {
         console.error(err);
@@ -31,12 +29,12 @@ function RequestAdoption() {
         setLoading(false);
       }
     };
-
     fetchRequests();
   }, []);
 
   const formatDate = (date) => {
-    if (!date) return "Not specified";
+    if (!date) 
+      return "Not specified";
 
     return new Date(date).toLocaleDateString("en-GB", {
       day: "numeric",
@@ -66,8 +64,8 @@ function RequestAdoption() {
       text: "Are you sure you want to cancel this adoption request?",
       icon: "question",
       showCancelButton: true,
-      confirmButtonColor: "#684027",
-      cancelButtonColor: "#A89584",
+      confirmButtonColor: "#4f2308",
+      cancelButtonColor: "#765640",
       cancelButtonText: "Keep my request",
       confirmButtonText: "Yes, cancel request",
     });
@@ -76,7 +74,6 @@ function RequestAdoption() {
 
     try {
       await cancelRequest(requestId);
-
       setRequests((prev) =>
         prev.map((request) =>
           request.RequestID === requestId
@@ -103,7 +100,7 @@ function RequestAdoption() {
     <div className="min-h-screen bg-page px-5 py-12 md:px-10">
       <div className="max-w-7xl mx-auto">
         <div className="mb-10">
-          <span className="text-sm font-semibold tracking-widest text-text-secondary">
+          <span className="text-sm font-semibold tracking-widest text-text-muted">
             PAWPOP COMMUNITY
           </span>
 
@@ -118,16 +115,13 @@ function RequestAdoption() {
 
 {requests.filter((request) => request.Status !== "Cancelled").length === 0 ? (
           <div className="rounded-3xl p-10 text-center shadow-md">
-            <div className="text-6xl mb-5 text-brand flex justify-center"> <FaPaw /></div>
-
-            <h2 className="text-2xl font-bold text-brand mb-3">
+            <div className="text-7xl mb-5 text-brand flex justify-center"> <FaPaw /></div>
+            <h2 className="text-3xl font-bold text-brand mb-3">
               No Requests Yet
             </h2>
-
-            <p className="text-text-body mb-6">
+            <p className="text-text-body text-xl mb-6">
               You haven't submitted any adoption requests yet.
             </p>
-
             <Link
               to="/adoption"
               className="inline-block rounded-full bg-brand px-7 py-3 text-white font-semibold hover:bg-brand-hover transition"
@@ -136,13 +130,11 @@ function RequestAdoption() {
             </Link>
           </div>
         ) : (
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {requests
               .filter((request) => request.Status !== "Cancelled")
               .map((request) => {
                 const pet = request.Pet;
-
                 return (
                   <article
                     key={request.RequestID}
@@ -162,19 +154,15 @@ function RequestAdoption() {
                           {request.Status}
                         </span>
                       </div>
-
-                      {/* Pet Information */}
                       <div className="flex-1 p-6">
                         <div className="flex justify-between items-start gap-2">
                           <div>
                             <p className="text-xs text-text-muted font-semibold tracking-wider">
                               ADOPTION REQUEST
                             </p>
-
                             <h2 className="font-serif text-3xl font-bold text-text-title mt-2">
                               {pet?.Name}
                             </h2>
-
                             <p className="text-text-body mt-2">
                               {pet?.Breed || pet?.Species}
                             </p>
@@ -183,19 +171,17 @@ function RequestAdoption() {
 
                         <div className="grid grid-cols-2 gap-4 mt-6">
                           <div>
-                            <p className="text-xs text-text-muted">Age</p>
+                            <p className="text-md text-text-muted">Age</p>
                             <p className="font-semibold text-text-title mt-1">
                               {calculateAge(pet?.BirthDate)}
                             </p>
                           </div>
-
                           <div>
                             <p className="text-xs text-text-muted">Gender</p>
                             <p className="font-semibold text-text-title mt-1">
                               {pet?.Gender || "Not specified"}
                             </p>
                           </div>
-
                           <div>
                             <p className="text-xs text-text-muted">Weight</p>
                             <p className="font-semibold text-text-title mt-1">
@@ -204,7 +190,6 @@ function RequestAdoption() {
                                 : "Not specified"}
                             </p>
                           </div>
-
                           <div>
                             <p className="text-xs text-text-muted">Color</p>
                             <p className="font-semibold text-text-title mt-1">
@@ -212,7 +197,6 @@ function RequestAdoption() {
                             </p>
                           </div>
                         </div>
-
                         <div className="flex items-center gap-2 mt-6 text-sm text-text-body">
                           <FaLocationDot />
                           {pet?.Location || "Location not specified"}
